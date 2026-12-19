@@ -1,0 +1,22 @@
+name = "miniaudio"
+upstream = "https://github.com/mackron/miniaudio"
+git = "https://github.com/mackron/miniaudio"
+
+[[versions]]
+version = "0.11.26"
+tag = "0.11.26"
+rev = "877ea4a7c2601c7b0f2a44e83dfac42e6470fea6"
+lang = "c"
+edition = "c11"
+target_type = "staticlib"
+sources = ["miniaudio.c"]
+include_dirs = ["."]
+defines = ["_GNU_SOURCE", "_DEFAULT_SOURCE"]
+libs = []
+pkg_config = []
+
+[versions.platforms.linux]
+libs = ["pthread", "m", "dl"]
+
+[versions.platforms.macos]
+libs = ["pthread", "m", "dl"]

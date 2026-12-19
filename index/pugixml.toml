@@ -1,0 +1,16 @@
+name = "pugixml"
+upstream = "https://github.com/zeux/pugixml"
+git = "https://github.com/zeux/pugixml"
+
+[[versions]]
+version = "1.16"
+tag = "v1.16"
+rev = "c8033ce9d039e7f9d134877c363397b3cfe20816"
+lang = "cpp"
+edition = "c++17"
+target_type = "staticlib"
+sources = ["src/pugixml.cpp"]
+include_dirs = ["src"]
+defines = []
+libs = []
+pkg_config = []

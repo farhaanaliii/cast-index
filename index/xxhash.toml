@@ -1,0 +1,16 @@
+name = "xxhash"
+upstream = "https://github.com/Cyan4973/xxHash"
+git = "https://github.com/Cyan4973/xxHash"
+
+[[versions]]
+version = "0.8.4"
+tag = "v0.8.4"
+rev = "c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0"
+lang = "c"
+edition = "c99"
+target_type = "staticlib"
+sources = ["xxhash.c"]
+include_dirs = ["."]
+defines = []
+libs = []
+pkg_config = []

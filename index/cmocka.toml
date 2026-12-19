@@ -1,0 +1,30 @@
+name = "cmocka"
+upstream = "https://gitlab.com/cmocka/cmocka.git"
+git = "https://gitlab.com/cmocka/cmocka.git"
+
+[[versions]]
+version = "2.0.5"
+tag = "cmocka-2.0.5"
+rev = "6ae09fbcf21a78a760f26ce2e215bf84ddd76f5b"
+lang = "c"
+edition = "c11"
+target_type = "staticlib"
+sources = ["src/cmocka.c"]
+include_dirs = ["include"]
+defines = ["HAVE_SIGNAL_H", "HAVE_SNPRINTF", "HAVE_VSNPRINTF", "HAVE_STRUCT_TIMESPEC"]
+libs = []
+pkg_config = []
+
+[versions.generate]
+file = "cmocka_version.h"
+lines = ["#ifndef CMOCKA_VERSION_H", "#define CMOCKA_VERSION_H", "#define CMOCKA_VERSION_MAJOR 2", "#define CMOCKA_VERSION_MINOR 0", "#define CMOCKA_VERSION_MICRO 5", "#define CMOCKA_VERSION \"2.0.5\"", "#define CMOCKA_VERSION_INT ((2 << 16) | (0 << 8) | 5)", "#endif"]
+
+[versions.platforms.windows]
+defines = ["HAVE_GCC_THREAD_LOCAL_STORAGE", "HAVE_INTTYPES_H"]
+
+[versions.platforms.linux]
+defines = ["_GNU_SOURCE", "HAVE_MALLOC_H", "HAVE_INTTYPES_H", "HAVE_STRINGS_H", "HAVE_GCC_THREAD_LOCAL_STORAGE", "HAVE_CLOCK_REALTIME", "HAVE_SIGLONGJMP", "HAVE_STRSIGNAL", "HAVE_CLOCK_GETTIME"]
+libs = ["rt"]
+
+[versions.platforms.macos]
+defines = ["_DARWIN_C_SOURCE", "HAVE_INTTYPES_H", "HAVE_STRINGS_H", "HAVE_GCC_THREAD_LOCAL_STORAGE", "HAVE_CLOCK_REALTIME", "HAVE_SIGLONGJMP", "HAVE_STRSIGNAL", "HAVE_CLOCK_GETTIME"]

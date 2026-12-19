@@ -1,0 +1,30 @@
+name = "raylib"
+upstream = "https://github.com/raysan5/raylib"
+git = "https://github.com/raysan5/raylib"
+
+[[versions]]
+version = "6.2"
+tag = "6.2"
+rev = "02566453880e06bec97f5b8160fa6fe1e98397ca"
+lang = "c"
+edition = "c99"
+target_type = "staticlib"
+sources = ["src/rcore.c", "src/rshapes.c", "src/rtextures.c", "src/rtext.c", "src/rmodels.c", "src/raudio.c", "src/rglfw.c"]
+include_dirs = ["src", "src/external/glfw/include"]
+defines = ["PLATFORM_DESKTOP_GLFW", "GRAPHICS_API_OPENGL_33"]
+flags = ["-fno-strict-aliasing", "-Wno-missing-braces"]
+libs = []
+pkg_config = []
+
+[versions.platforms.windows]
+defines = ["_GNU_SOURCE", "UNICODE"]
+libs = ["opengl32", "gdi32", "winmm"]
+
+[versions.platforms.linux]
+defines = ["_DEFAULT_SOURCE", "_GLFW_X11"]
+libs = ["GL", "m", "pthread", "dl", "rt", "X11"]
+
+[versions.platforms.macos]
+defines = ["_GNU_SOURCE"]
+flags = ["-x", "objective-c"]
+libs = ["-framework", "OpenGL", "-framework", "Cocoa", "-framework", "IOKit", "-framework", "CoreAudio", "-framework", "CoreVideo", "-framework", "QuartzCore"]

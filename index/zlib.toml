@@ -1,0 +1,16 @@
+name = "zlib"
+upstream = "https://github.com/madler/zlib"
+git = "https://github.com/madler/zlib"
+
+[[versions]]
+version = "1.4"
+tag = "v1.4"
+rev = "99623ef7097352da7993ba614161fd6a311e046e"
+lang = "c"
+edition = "c99"
+target_type = "staticlib"
+sources = ["adler32.c", "compress.c", "crc32.c", "deflate.c", "gzclose.c", "gzlib.c", "gzread.c", "gzwrite.c", "infback.c", "inffast.c", "inflate.c", "inftrees.c", "trees.c", "uncompr.c", "zutil.c"]
+include_dirs = ["."]
+defines = []
+libs = []
+pkg_config = []

@@ -1,0 +1,17 @@
+name = "tomlplusplus"
+upstream = "https://github.com/marzer/tomlplusplus"
+git = "https://github.com/marzer/tomlplusplus"
+
+[[versions]]
+version = "3.5.1"
+tag = "v3.5.1"
+rev = "efd80e03356af65c7d4e61c56ffb326b34f8d0f4"
+lang = "cpp"
+edition = "c++17"
+target_type = "staticlib"
+sources = ["src/toml.cpp"]
+include_dirs = ["include"]
+defines = []
+libs = []
+pkg_config = []
+public_defines = ["TOML_HEADER_ONLY=0"]

@@ -1,0 +1,27 @@
+# Core only: imgui_demo.cpp and the backends/ platform and renderer backends are not included.
+# A backend needs its own package (for example glfw plus OpenGL headers) and is not part of upstream core.
+name = "imgui"
+upstream = "https://github.com/ocornut/imgui"
+git = "https://github.com/ocornut/imgui"
+
+[[versions]]
+version = "1.93.1"
+tag = "v1.93.1"
+rev = "1ddd7ee13d12cf2663ca175141e38398fab39711"
+lang = "cpp"
+edition = "c++11"
+target_type = "staticlib"
+sources = ["imgui.cpp", "imgui_draw.cpp", "imgui_tables.cpp", "imgui_widgets.cpp"]
+include_dirs = ["."]
+defines = []
+libs = []
+pkg_config = []
+
+[versions.platforms.linux]
+libs = ["m"]
+
+[versions.platforms.macos]
+libs = ["m"]
+
+[versions.platforms.windows]
+defines = ["_CRT_SECURE_NO_WARNINGS"]

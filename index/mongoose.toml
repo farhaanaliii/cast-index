@@ -1,0 +1,16 @@
+name = "mongoose"
+upstream = "https://github.com/cesanta/mongoose"
+git = "https://github.com/cesanta/mongoose"
+
+[[versions]]
+version = "7.24"
+tag = "7.24"
+rev = "91b87a6bd8568f101680d4fc0db3d8773f74eb6c"
+lang = "c"
+edition = "c99"
+target_type = "staticlib"
+sources = ["mongoose.c"]
+include_dirs = ["."]
+defines = ["_GNU_SOURCE", "_DEFAULT_SOURCE"]
+libs = []
+pkg_config = []

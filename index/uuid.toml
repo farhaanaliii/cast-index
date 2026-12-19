@@ -1,0 +1,20 @@
+name = "uuid"
+upstream = "https://github.com/mariusbancila/stduuid"
+git = "https://github.com/mariusbancila/stduuid"
+
+[[versions]]
+version = "1.2.3"
+tag = "v1.2.3"
+rev = "3afe7193facd5d674de709fccc44d5055e144d7a"
+lang = "cpp"
+edition = "c++17"
+target_type = "staticlib"
+sources = ["uuid.cc"]
+include_dirs = ["include", "."]
+defines = []
+libs = []
+pkg_config = []
+
+[versions.generate]
+file = "uuid.cc"
+lines = ["#include <uuid.h>"]

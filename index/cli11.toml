@@ -1,0 +1,20 @@
+name = "cli11"
+upstream = "https://github.com/CLIUtils/CLI11"
+git = "https://github.com/CLIUtils/CLI11"
+
+[[versions]]
+version = "2.7.2"
+tag = "v2.7.2"
+rev = "cbd58a3696887b34c70949aef21a71735a0c2ad5"
+lang = "cpp"
+edition = "c++11"
+target_type = "staticlib"
+sources = ["cli11.cpp"]
+include_dirs = ["include"]
+defines = []
+libs = []
+pkg_config = []
+
+[versions.generate]
+file = "cli11.cpp"
+lines = ["#include <CLI/CLI.hpp>"]

@@ -1,0 +1,16 @@
+name = "zstd"
+upstream = "https://github.com/facebook/zstd"
+git = "https://github.com/facebook/zstd"
+
+[[versions]]
+version = "1.6.0"
+tag = "v1.6.0"
+rev = "916e8e70b33317d469a41ee837e47317807815c8"
+lang = "c"
+edition = "c99"
+target_type = "staticlib"
+sources = ["lib/common/debug.c", "lib/common/entropy_common.c", "lib/common/error_private.c", "lib/common/fse_decompress.c", "lib/common/pool.c", "lib/common/threading.c", "lib/common/xxhash.c", "lib/common/zstd_common.c", "lib/compress/fse_compress.c", "lib/compress/hist.c", "lib/compress/huf_compress.c", "lib/compress/zstd_compress.c", "lib/compress/zstd_compress_literals.c", "lib/compress/zstd_compress_sequences.c", "lib/compress/zstd_compress_superblock.c", "lib/compress/zstd_double_fast.c", "lib/compress/zstd_fast.c", "lib/compress/zstd_lazy.c", "lib/compress/zstd_ldm.c", "lib/compress/zstd_opt.c", "lib/compress/zstd_preSplit.c", "lib/compress/zstdmt_compress.c", "lib/decompress/huf_decompress.c", "lib/decompress/zstd_ddict.c", "lib/decompress/zstd_decompress.c", "lib/decompress/zstd_decompress_block.c", "lib/dictBuilder/cover.c", "lib/dictBuilder/divsufsort.c", "lib/dictBuilder/fastcover.c", "lib/dictBuilder/zdict.c"]
+include_dirs = ["lib"]
+defines = ["ZSTD_MULTITHREAD", "ZSTD_DISABLE_ASM"]
+libs = ["pthread"]
+pkg_config = []

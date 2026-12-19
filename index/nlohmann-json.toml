@@ -1,0 +1,20 @@
+name = "nlohmann-json"
+upstream = "https://github.com/nlohmann/json"
+git = "https://github.com/nlohmann/json"
+
+[[versions]]
+version = "3.12.0"
+tag = "v3.12.0"
+rev = "55f93686c01528224f448c19128836e7df245f72"
+lang = "cpp"
+edition = "c++11"
+target_type = "staticlib"
+sources = ["nlohmann_json.cpp"]
+include_dirs = ["include"]
+defines = []
+libs = []
+pkg_config = []
+
+[versions.generate]
+file = "nlohmann_json.cpp"
+lines = ["#include <nlohmann/json.hpp>"]

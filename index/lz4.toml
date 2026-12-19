@@ -1,0 +1,16 @@
+name = "lz4"
+upstream = "https://github.com/lz4/lz4"
+git = "https://github.com/lz4/lz4"
+
+[[versions]]
+version = "1.11.1"
+tag = "v1.11.1"
+rev = "aa4647fad575d01a874aaaadcdbe8e6a40e072f5"
+lang = "c"
+edition = "c99"
+target_type = "staticlib"
+sources = ["lib/lz4.c", "lib/lz4frame.c", "lib/lz4hc.c", "lib/lz4file.c", "lib/xxhash.c"]
+include_dirs = ["lib"]
+defines = []
+libs = ["pthread"]
+pkg_config = []

@@ -1,0 +1,22 @@
+name = "doctest"
+upstream = "https://github.com/doctest/doctest"
+git = "https://github.com/doctest/doctest"
+
+[[versions]]
+version = "2.5.3"
+tag = "v2.5.3"
+rev = "2d0a9359a60c51affe2a9bebb1be1dca47868151"
+lang = "cpp"
+edition = "c++11"
+target_type = "staticlib"
+sources = ["doctest/doctest.cpp"]
+include_dirs = ["."]
+defines = []
+libs = []
+pkg_config = []
+
+[versions.platforms.linux]
+libs = ["pthread"]
+
+[versions.platforms.macos]
+libs = ["pthread"]

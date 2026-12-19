@@ -1,0 +1,26 @@
+name = "google-benchmark"
+upstream = "https://github.com/google/benchmark"
+git = "https://github.com/google/benchmark"
+
+[[versions]]
+version = "1.10.0"
+tag = "v1.10.0"
+rev = "a6b4a9f00b36c19af9997d68a1cf6e0b5b3d032c"
+lang = "cpp"
+edition = "c++17"
+target_type = "staticlib"
+sources = ["src/benchmark.cc", "src/benchmark_api_internal.cc", "src/benchmark_name.cc", "src/benchmark_register.cc", "src/benchmark_runner.cc", "src/check.cc", "src/colorprint.cc", "src/commandlineflags.cc", "src/complexity.cc", "src/console_reporter.cc", "src/counter.cc", "src/csv_reporter.cc", "src/json_reporter.cc", "src/perf_counters.cc", "src/reporter.cc", "src/statistics.cc", "src/string_util.cc", "src/sysinfo.cc", "src/timers.cc"]
+include_dirs = ["include", "src"]
+defines = ["HAVE_STEADY_CLOCK", "BENCHMARK_VERSION=\"v1.10.0\""]
+libs = []
+pkg_config = []
+public_defines = ["BENCHMARK_STATIC_DEFINE"]
+
+[versions.platforms.windows]
+libs = ["shlwapi"]
+
+[versions.platforms.linux]
+libs = ["pthread"]
+
+[versions.platforms.macos]
+libs = ["pthread"]

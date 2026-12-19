@@ -1,0 +1,16 @@
+name = "tinyxml2"
+upstream = "https://github.com/leethomason/tinyxml2"
+git = "https://github.com/leethomason/tinyxml2"
+
+[[versions]]
+version = "11.0.0"
+tag = "11.0.0"
+rev = "9148bdf719e997d1f474be6bcc7943881046dba1"
+lang = "cpp"
+edition = "c++17"
+target_type = "staticlib"
+sources = ["tinyxml2.cpp"]
+include_dirs = ["."]
+defines = []
+libs = []
+pkg_config = []

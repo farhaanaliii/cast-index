@@ -1,0 +1,33 @@
+name = "libuv"
+upstream = "https://github.com/libuv/libuv"
+git = "https://github.com/libuv/libuv"
+
+[[versions]]
+version = "1.53.0"
+tag = "v1.53.0"
+rev = "840404ce8ba7cc0204be52389a6cfff9f2c90fb6"
+lang = "c"
+edition = "c99"
+target_type = "staticlib"
+sources = ["src/fs-poll.c", "src/idna.c", "src/inet.c", "src/random.c", "src/strscpy.c", "src/strtok.c", "src/thread-common.c", "src/threadpool.c", "src/timer.c", "src/uv-common.c", "src/uv-data-getter-setters.c", "src/version.c"]
+include_dirs = ["include", "src"]
+defines = []
+libs = []
+pkg_config = []
+
+[versions.platforms.windows]
+sources = ["src/win/async.c", "src/win/core.c", "src/win/detect-wakeup.c", "src/win/dl.c", "src/win/error.c", "src/win/fs.c", "src/win/fs-event.c", "src/win/getaddrinfo.c", "src/win/getnameinfo.c", "src/win/handle.c", "src/win/loop-watcher.c", "src/win/pipe.c", "src/win/thread.c", "src/win/poll.c", "src/win/process.c", "src/win/process-stdio.c", "src/win/signal.c", "src/win/snprintf.c", "src/win/stream.c", "src/win/tcp.c", "src/win/tty.c", "src/win/udp.c", "src/win/util.c", "src/win/winapi.c", "src/win/winsock.c"]
+defines = ["WIN32_LEAN_AND_MEAN", "_WIN32_WINNT=0x0A00", "_CRT_DECLARE_NONSTDC_NAMES=0"]
+libs = ["psapi", "user32", "advapi32", "iphlpapi", "userenv", "ws2_32", "dbghelp", "ole32", "shell32", "synchronization"]
+
+[versions.platforms.linux]
+public_defines = ["_GNU_SOURCE"]
+sources = ["src/unix/async.c", "src/unix/core.c", "src/unix/dl.c", "src/unix/fs.c", "src/unix/getaddrinfo.c", "src/unix/getnameinfo.c", "src/unix/loop-watcher.c", "src/unix/loop.c", "src/unix/pipe.c", "src/unix/poll.c", "src/unix/process.c", "src/unix/random-devurandom.c", "src/unix/signal.c", "src/unix/stream.c", "src/unix/tcp.c", "src/unix/thread.c", "src/unix/tty.c", "src/unix/udp.c", "src/unix/proctitle.c", "src/unix/linux.c", "src/unix/procfs-exepath.c", "src/unix/random-getrandom.c", "src/unix/random-sysctl-linux.c"]
+defines = ["_GNU_SOURCE", "_POSIX_C_SOURCE=200112", "_FILE_OFFSET_BITS=64", "_LARGEFILE_SOURCE"]
+libs = ["pthread", "dl", "rt", "m"]
+
+[versions.platforms.macos]
+public_defines = ["_DARWIN_USE_64_BIT_INODE=1"]
+sources = ["src/unix/async.c", "src/unix/core.c", "src/unix/dl.c", "src/unix/fs.c", "src/unix/getaddrinfo.c", "src/unix/getnameinfo.c", "src/unix/loop-watcher.c", "src/unix/loop.c", "src/unix/pipe.c", "src/unix/poll.c", "src/unix/process.c", "src/unix/random-devurandom.c", "src/unix/signal.c", "src/unix/stream.c", "src/unix/tcp.c", "src/unix/thread.c", "src/unix/tty.c", "src/unix/udp.c", "src/unix/proctitle.c", "src/unix/bsd-ifaddrs.c", "src/unix/kqueue.c", "src/unix/posix-hrtime.c", "src/unix/bsd-proctitle.c", "src/unix/darwin-proctitle.c", "src/unix/darwin.c", "src/unix/fsevents.c", "src/unix/random-getentropy.c"]
+defines = ["_DARWIN_UNLIMITED_SELECT=1", "_DARWIN_USE_64_BIT_INODE=1", "_FILE_OFFSET_BITS=64", "_LARGEFILE_SOURCE"]
+libs = ["pthread", "m", "-framework", "CoreFoundation", "-framework", "CoreServices"]

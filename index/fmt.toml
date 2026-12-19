@@ -1,0 +1,16 @@
+name = "fmt"
+upstream = "https://github.com/fmtlib/fmt"
+git = "https://github.com/fmtlib/fmt"
+
+[[versions]]
+version = "12.2.1"
+tag = "12.2.1"
+rev = "208219daff58f2a7438f6931cc2ddc358acf33ef"
+lang = "cpp"
+edition = "c++17"
+target_type = "staticlib"
+sources = ["src/format.cc", "src/os.cc"]
+include_dirs = ["include"]
+defines = []
+libs = []
+pkg_config = []

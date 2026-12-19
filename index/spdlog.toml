@@ -1,0 +1,27 @@
+name = "spdlog"
+upstream = "https://github.com/gabime/spdlog"
+git = "https://github.com/gabime/spdlog"
+
+[[versions]]
+version = "1.17.0"
+tag = "v1.17.0"
+rev = "79524ddd08a4ec981b7fea76afd08ee05f83755d"
+lang = "cpp"
+edition = "c++17"
+target_type = "staticlib"
+sources = ["src/spdlog.cpp", "src/stdout_sinks.cpp", "src/color_sinks.cpp", "src/file_sinks.cpp", "src/async.cpp", "src/cfg.cpp"]
+include_dirs = ["include"]
+defines = ["SPDLOG_COMPILED_LIB", "SPDLOG_FMT_EXTERNAL"]
+libs = []
+pkg_config = []
+depends = ["fmt"]
+public_defines = ["SPDLOG_COMPILED_LIB", "SPDLOG_FMT_EXTERNAL"]
+
+[versions.platforms.windows]
+libs = ["ws2_32"]
+
+[versions.platforms.linux]
+libs = ["pthread"]
+
+[versions.platforms.macos]
+libs = ["pthread"]

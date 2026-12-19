@@ -1,0 +1,16 @@
+name = "inih"
+upstream = "https://github.com/benhoyt/inih"
+git = "https://github.com/benhoyt/inih"
+
+[[versions]]
+version = "63"
+tag = "r63"
+rev = "611ab51f8dd7ec583543815b0de693495045fbf8"
+lang = "c"
+edition = "c99"
+target_type = "staticlib"
+sources = ["ini.c"]
+include_dirs = ["."]
+defines = []
+libs = []
+pkg_config = []

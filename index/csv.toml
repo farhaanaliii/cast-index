@@ -1,0 +1,25 @@
+name = "csv"
+upstream = "https://github.com/ben-strasser/fast-cpp-csv-parser"
+git = "https://github.com/ben-strasser/fast-cpp-csv-parser"
+
+[[versions]]
+version = "2025.2.2"
+rev = "574a9fe4d323ba63416877a4a5fe59088d37aa34"
+lang = "cpp"
+edition = "c++17"
+target_type = "staticlib"
+sources = ["csv.cc"]
+include_dirs = ["."]
+defines = []
+libs = []
+pkg_config = []
+
+[versions.generate]
+file = "csv.cc"
+lines = ["#include \"csv.h\""]
+
+[versions.platforms.linux]
+libs = ["pthread"]
+
+[versions.platforms.macos]
+libs = ["pthread"]

@@ -1,0 +1,16 @@
+name = "unity"
+upstream = "https://github.com/ThrowTheSwitch/Unity"
+git = "https://github.com/ThrowTheSwitch/Unity"
+
+[[versions]]
+version = "2.7.0"
+tag = "v2.7.0"
+rev = "b6763fbd9cedfacaa89e2ad9fd00d615a234e355"
+lang = "c"
+edition = "c99"
+target_type = "staticlib"
+sources = ["src/unity.c"]
+include_dirs = ["src"]
+defines = []
+libs = []
+pkg_config = []

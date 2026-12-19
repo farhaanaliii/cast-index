@@ -1,0 +1,19 @@
+name = "nanosvg"
+upstream = "https://github.com/memononen/nanosvg"
+git = "https://github.com/memononen/nanosvg"
+
+[[versions]]
+version = "2026.07.10"
+rev = "239e102ec2c691f2902e20ace2ed36ee4a35cfe6"
+lang = "c"
+edition = "c99"
+target_type = "staticlib"
+sources = ["nanosvg.c"]
+include_dirs = ["src"]
+defines = []
+libs = ["m"]
+pkg_config = []
+
+[versions.generate]
+file = "nanosvg.c"
+lines = ["#define NANOSVG_IMPLEMENTATION", "#include \"nanosvg.h\"", "#define NANOSVGRAST_IMPLEMENTATION", "#include \"nanosvgrast.h\""]

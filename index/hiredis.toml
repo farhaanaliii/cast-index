@@ -1,0 +1,20 @@
+name = "hiredis"
+upstream = "https://github.com/redis/hiredis"
+git = "https://github.com/redis/hiredis"
+
+[[versions]]
+version = "1.5.1"
+tag = "v1.5.1"
+rev = "644e39907c7722a992a51e54f892f4d416a910bd"
+lang = "c"
+edition = "c99"
+target_type = "staticlib"
+sources = ["alloc.c", "async.c", "hiredis.c", "net.c", "read.c", "sds.c", "sockcompat.c"]
+include_dirs = ["."]
+defines = []
+libs = []
+pkg_config = []
+
+[versions.platforms.windows]
+defines = ["_CRT_SECURE_NO_WARNINGS", "WIN32_LEAN_AND_MEAN"]
+libs = ["ws2_32", "crypt32"]
