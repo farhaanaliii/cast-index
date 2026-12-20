@@ -1,0 +1,31 @@
+name = "pcre2"
+upstream = "https://github.com/PCRE2Project/pcre2"
+git = "https://github.com/PCRE2Project/pcre2"
+
+[[versions]]
+version = "10.50"
+tag = "pcre2-10.50"
+rev = "0553d50c83f3862d5100518110f83ff7f7fe3e49"
+lang = "c"
+edition = "c99"
+target_type = "staticlib"
+sources = ["src/pcre2_auto_possess.c", "src/pcre2_chkdint.c", "src/pcre2_compile.c", "src/pcre2_compile_cgroup.c", "src/pcre2_compile_class.c", "src/pcre2_config.c", "src/pcre2_context.c", "src/pcre2_convert.c", "src/pcre2_dfa_match.c", "src/pcre2_error.c", "src/pcre2_extuni.c", "src/pcre2_find_bracket.c", "src/pcre2_jit_compile.c", "src/pcre2_maketables.c", "src/pcre2_match.c", "src/pcre2_match_data.c", "src/pcre2_match_next.c", "src/pcre2_newline.c", "src/pcre2_ord2utf.c", "src/pcre2_pattern_info.c", "src/pcre2_script_run.c", "src/pcre2_serialize.c", "src/pcre2_string_utils.c", "src/pcre2_study.c", "src/pcre2_substitute.c", "src/pcre2_substring.c", "src/pcre2_tables.c", "src/pcre2_ucd.c", "src/pcre2_valid_utf.c", "src/pcre2_xclass.c"]
+include_dirs = ["src"]
+defines = ["PCRE2_CODE_UNIT_WIDTH=8", "SUPPORT_PCRE2_8=1", "SUPPORT_UNICODE=1", "PCRE2_STATIC=1", "HAVE_ASSERT_H=1", "HAVE_INTTYPES_H=1", "HAVE_LIMITS_H=1", "HAVE_STDINT_H=1", "HAVE_STDIO_H=1", "HAVE_STDLIB_H=1", "HAVE_STRING_H=1", "HAVE_SYS_STAT_H=1", "HAVE_SYS_TYPES_H=1", "HAVE_WCHAR_H=1", "STDC_HEADERS=1"]
+libs = []
+pkg_config = []
+depends = ["pcre2-chartables"]
+public_defines = ["PCRE2_CODE_UNIT_WIDTH=8", "PCRE2_STATIC=1"]
+
+[versions.generate]
+file = "pcre2.h"
+lines = ["#include \"pcre2.h.generic\""]
+
+[versions.platforms.windows]
+defines = ["HAVE_WINDOWS_H=1"]
+
+[versions.platforms.linux]
+defines = ["HAVE_DIRENT_H=1", "HAVE_STRINGS_H=1", "HAVE_UNISTD_H=1", "_GNU_SOURCE=1"]
+
+[versions.platforms.macos]
+defines = ["HAVE_DIRENT_H=1", "HAVE_STRINGS_H=1", "HAVE_UNISTD_H=1", "_DARWIN_C_SOURCE=1"]

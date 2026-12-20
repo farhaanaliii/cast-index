@@ -1,0 +1,20 @@
+name = "pcre2-chartables"
+upstream = "https://github.com/PCRE2Project/pcre2"
+git = "https://github.com/PCRE2Project/pcre2"
+
+[[versions]]
+version = "10.50"
+tag = "pcre2-10.50"
+rev = "0553d50c83f3862d5100518110f83ff7f7fe3e49"
+lang = "c"
+edition = "c99"
+target_type = "staticlib"
+sources = ["pcre2_chartables.c"]
+include_dirs = ["src"]
+defines = []
+libs = []
+pkg_config = []
+
+[versions.generate]
+file = "pcre2_chartables.c"
+lines = ["#define PCRE2_INTERNAL_H_IDEMPOTENT_GUARD", "#include <stdint.h>", "#define PRIV(name) _pcre2_##name##_8", "#include \"pcre2_chartables.c.dist\""]
