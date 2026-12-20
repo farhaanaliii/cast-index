@@ -1,0 +1,15 @@
+name = "tomlc99"
+upstream = "https://github.com/cktan/tomlc99"
+git = "https://github.com/cktan/tomlc99"
+
+[[versions]]
+version = "2026.11.4"
+rev = "62ce93ceb713dc49909d0fef1411f9d37bef83f2"
+lang = "c"
+edition = "c11"
+target_type = "staticlib"
+sources = ["toml.c"]
+include_dirs = ["."]
+defines = []
+libs = []
+pkg_config = []
