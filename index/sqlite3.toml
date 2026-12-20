@@ -1,0 +1,22 @@
+name = "sqlite3"
+upstream = "https://github.com/sqlite/sqlite"
+git = "https://git.ftoolz.org/muse-agent/sqlite3-amalgamation.git"
+
+[[versions]]
+version = "3.55.0"
+tag = "version-3.55.0"
+rev = "ce8bb58eaf9358b5bfda8899c338e3e51a08b54d"
+lang = "c"
+edition = "c99"
+target_type = "staticlib"
+sources = ["sqlite3.c"]
+include_dirs = ["."]
+defines = ["SQLITE_THREADSAFE=1", "SQLITE_ENABLE_FTS5", "SQLITE_ENABLE_RTREE", "SQLITE_ENABLE_JSON1"]
+libs = []
+pkg_config = []
+
+[versions.platforms.linux]
+libs = ["pthread", "dl", "m"]
+
+[versions.platforms.macos]
+libs = ["pthread", "dl", "m"]
