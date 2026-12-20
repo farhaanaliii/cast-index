@@ -1,0 +1,20 @@
+name = "jsmn"
+upstream = "https://github.com/zserge/jsmn"
+git = "https://github.com/zserge/jsmn"
+
+[[versions]]
+version = "1.1.0"
+tag = "v1.1.0"
+rev = "fdcef3ebf886fa210d14956d3c068a653e76a24e"
+lang = "c"
+edition = "c99"
+target_type = "staticlib"
+sources = ["jsmn.c"]
+include_dirs = ["."]
+defines = []
+libs = []
+pkg_config = []
+
+[versions.generate]
+file = "jsmn.c"
+lines = ["#include \"jsmn.h\""]
