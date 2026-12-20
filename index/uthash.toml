@@ -1,0 +1,20 @@
+name = "uthash"
+upstream = "https://github.com/troydhanson/uthash"
+git = "https://github.com/troydhanson/uthash"
+
+[[versions]]
+version = "2.4.0"
+tag = "v2.4.0"
+rev = "a49bed0b4abb7dff16c73906dcdc8a9718d582d2"
+lang = "c"
+edition = "c11"
+target_type = "staticlib"
+sources = ["uthash.c"]
+include_dirs = ["src"]
+defines = []
+libs = []
+pkg_config = []
+
+[versions.generate]
+file = "uthash.c"
+lines = ["#include \"uthash.h\"", "#include \"utarray.h\"", "#include \"utlist.h\"", "#include \"utstring.h\"", "#include \"utstack.h\"", "#include \"utringbuffer.h\""]
